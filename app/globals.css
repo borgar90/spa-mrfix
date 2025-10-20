@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens */
+:root {
+  --brand-green: #0F3C2E;
+  --brand-orange: #FF6A13;
+  --brand-cream: #FBF6EE;
+  --brand-beige: #F5EFE4;
+  --brand-dark: #0C241C;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* Smooth scrolling set on html in layout.tsx as well */
+* {
+  scroll-behavior: smooth;
+}
+
+/* Typography tweaks to better match mock */
+@layer base {
+  h1 { @apply text-5xl md:text-6xl font-extrabold leading-tight tracking-tight; }
+  h2 { @apply text-2xl md:text-3xl font-semibold; }
+  p  { @apply text-base leading-7 text-brand-dark/80; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-brand-orange text-white hover:bg-orange-500;
+  }
+  .btn-link {
+    @apply inline-flex items-center gap-2 font-semibold text-brand-green hover:underline;
+  }
+  .card {
+    @apply rounded-xl bg-white shadow-card;
+  }
+}
